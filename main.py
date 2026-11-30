@@ -109,7 +109,9 @@ class Rider:
         # Flat: look for a fresh 180-bar momentum cross. The signal stays
         # live for 5 bars so one rejected buy (slippage) does not lose
         # the entry outright; the return must still be above threshold.
-        if len(self.closes) <= MOM_N:
+        # Needs MOM_N + 2 closes: the current and the previous bar's
+        # 180-bar returns.
+        if len(self.closes) <= MOM_N + 1:
             return []
         if state.seq - self.last_sell_seq < COOLDOWN_BARS:
             return []
